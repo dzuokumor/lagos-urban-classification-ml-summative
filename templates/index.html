@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lagos Land Cover Classifier</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="logo">
+                <i class="fas fa-satellite icon-satellite"></i>
+                <h1>Lagos Land Cover Classification System</h1>
+            </div>
+            <p class="subtitle">Machine Learning-Based Satellite Image Analysis</p>
+        </header>
+
+        <div class="main-content">
+            <div class="upload-section">
+                <div class="upload-card" id="dropZone">
+                    <i class="fas fa-cloud-upload-alt upload-icon"></i>
+                    <h2>Upload Satellite Image</h2>
+                    <p class="upload-hint">Drag and drop or click to select</p>
+                    <p class="upload-warning"><i class="fas fa-info-circle"></i> Square 64×64 images recommended for optimal accuracy</p>
+                    <input type="file" id="fileInput" accept="image/*" hidden>
+                    <button class="btn-primary" onclick="document.getElementById('fileInput').click()">
+                        <i class="fas fa-folder-open"></i>
+                        Select File
+                    </button>
+                </div>
+
+                <div class="preview-section" id="previewSection" style="display: none;">
+                    <h3><i class="fas fa-image"></i> Selected Image</h3>
+                    <img id="previewImage" alt="Preview">
+                    <button class="btn-secondary" onclick="resetUpload()">
+                        <i class="fas fa-redo"></i>
+                        Upload Different Image
+                    </button>
+                </div>
+            </div>
+
+            <div class="results-section" id="resultsSection" style="display: none;">
+                <div class="prediction-card">
+                    <div class="card-header">
+                        <h2><i class="fas fa-chart-line"></i> Classification Result</h2>
+                        <div class="status-badge" id="statusBadge">
+                            <i class="fas fa-spinner fa-spin"></i>
+                            Analyzing
+                        </div>
+                    </div>
+
+                    <div class="main-prediction">
+                        <div class="prediction-label">Predicted Land Cover Type</div>
+                        <div class="prediction-value" id="predictedClass">—</div>
+                        <div class="confidence-container">
+                            <div class="confidence-label">Confidence Level</div>
+                            <div class="confidence-bar">
+                                <div class="confidence-fill" id="confidenceFill"></div>
+                            </div>
+                            <div class="confidence-value" id="confidenceValue">0%</div>
+                        </div>
+                    </div>
+
+                    <div class="top-predictions">
+                        <h3><i class="fas fa-list-ol"></i> All Predictions</h3>
+                        <div class="predictions-list" id="predictionsList"></div>
+                    </div>
+                </div>
+
+                <div class="details-card">
+                    <h3><i class="fas fa-info-circle"></i> Classification Details</h3>
+                    <div class="detail-row">
+                        <span class="detail-label">
+                            <i class="fas fa-tag"></i> Class Code
+                        </span>
+                        <span class="detail-value" id="classCode">—</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">
+                            <i class="fas fa-brain"></i> Model Type
+                        </span>
+                        <span class="detail-value">RGB CNN (Sentinel-2)</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">
+                            <i class="fas fa-expand"></i> Input Resolution
+                        </span>
+                        <span class="detail-value">64×64 pixels</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">
+                            <i class="fas fa-database"></i> Training Dataset
+                        </span>
+                        <span class="detail-value">ESA WorldCover 2021</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="loading-overlay" id="loadingOverlay" style="display: none;">
+            <div class="spinner-container">
+                <div class="spinner"></div>
+            </div>
+            <p class="loading-text">Analyzing satellite image...</p>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
